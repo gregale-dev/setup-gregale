@@ -1,0 +1,19 @@
+name: Replay edge rule trace scenarios
+
+on:
+  pull_request:
+
+jobs:
+  edge-trace:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: gregale-dev/setup-gregale@v1
+        with:
+          token: ${{ secrets.GREGALE_TOKEN }}
+
+      - name: Trace proposed edge rules against SQLi and scraper scenarios
+        run: |
+          gregale --non-interactive --json edge rule trace --config traces/sqli-probe.json --add-rule @rules/waf-block.json
+          gregale --non-interactive --json edge rule trace --config traces/scraper-search.json --add-rule @rules/challenge-scrapers.json

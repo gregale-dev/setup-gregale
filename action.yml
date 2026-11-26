@@ -1,0 +1,46 @@
+name: "Setup Gregale CLI"
+description: "Install and configure the Gregale CLI in GitHub Actions workflows for deploys, edge-rule traces, and rollbacks."
+author: "Gregale"
+branding:
+  icon: "upload-cloud"
+  color: "blue"
+
+inputs:
+  version:
+    description: "Gregale CLI version to install (e.g. v0.1.18-rc.381 or 'latest')"
+    required: false
+    default: "latest"
+  token:
+    description: "Optional GREGALE_TOKEN bearer secret to export into GITHUB_ENV (masked automatically; prefer GitHub OIDC when possible)"
+    required: false
+    default: ""
+  api-url:
+    description: "Optional GREGALE_API_URL override exported into GITHUB_ENV"
+    required: false
+    default: ""
+  install-url:
+    description: "Override installer script URL (defaults to https://get.gregale.dev)"
+    required: false
+    default: "https://get.gregale.dev"
+
+outputs:
+  version:
+    description: "Installed gregale CLI version string"
+    value: ${{ steps.install.outputs.version }}
+  bin-path:
+    description: "Absolute path to the installed gregale executable"
+    value: ${{ steps.install.outputs.bin-path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install Gregale CLI
+      id: install
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_TOKEN: ${{ inputs.token }}
+        INPUT_API_URL: ${{ inputs.api-url }}
+        INPUT_INSTALL_URL: ${{ inputs.install-url }}
+      run: bash "$ACTION_PATH/src/install.sh"

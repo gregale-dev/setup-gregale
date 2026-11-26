@@ -1,0 +1,25 @@
+name: Deploy and verify on Gregale
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: gregale-dev/setup-gregale@v1
+        with:
+          token: ${{ secrets.GREGALE_TOKEN }}
+
+      - name: Deploy app
+        id: deploy
+        run: |
+          OUT=$(gregale --non-interactive --json deploy --name my-api --source=head)
+          echo "dep_id=$(echo "$OUT" | jq -r '.id')" >> "$GITHUB_OUTPUT"
+
+      - name: Verify live application response
+        run: |
+          gregale --non-interactive --json release verify "${{ steps.deploy.outputs.dep_id }}" --app my-api --path /healthz

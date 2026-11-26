@@ -1,0 +1,22 @@
+name: Zero-secret OIDC deploy
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: gregale-${{ github.repository }}-my-api-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      checks: write
+      id-token: write
+    steps:
+      - uses: poyrazK/faas/.github/actions/deploy@v0
+        with:
+          app: my-api
+          rollout: safe
