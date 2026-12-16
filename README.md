@@ -1,7 +1,11 @@
 # `setup-gregale` GitHub Action
 
-Install and configure the `gregale` CLI in GitHub Actions workflows for deploys,
-application response verification, `gregale edge rule trace`, and rollbacks.
+Install the `gregale` CLI on a GitHub Actions runner so a workflow can deploy
+an app, verify the release, run `gregale edge rule trace`, and roll back.
+
+[Gregale](https://gregale.dev) is a backend cloud for APIs, jobs, Postgres and
+MCP servers. You deploy an existing app without rewriting it. Each app runs in
+its own Firecracker microVM and scales to zero when idle.
 
 > **Using GitHub OIDC without storing `GREGALE_TOKEN`?** See
 > [examples/oidc-deploy.yml](./examples/oidc-deploy.yml) using
@@ -10,15 +14,41 @@ application response verification, `gregale edge rule trace`, and rollbacks.
 
 ## Usage
 
-```yaml
-- uses: gregale-dev/setup-gregale@v1
-  with:
-    token: ${{ secrets.GREGALE_TOKEN }}
+1. Create a deploy key and save it as the `GREGALE_TOKEN` repository secret
+   ([API keys and scopes](https://gregale.dev/docs/api-keys)):
 
-- name: Deploy & verify
-  run: |
-    gregale --non-interactive --json deploy --name my-api
-```
+   ```bash
+   gregale key create ci-deploy --scopes deploy:write
+   ```
+
+2. Add `.github/workflows/deploy.yml`:
+
+   ```yaml
+   name: Deploy to Gregale
+
+   on:
+     push:
+       branches: [main]
+
+   jobs:
+     deploy:
+       runs-on: ubuntu-24.04
+       steps:
+         - uses: actions/checkout@v4
+
+         - uses: gregale-dev/setup-gregale@v1
+           with:
+             token: ${{ secrets.GREGALE_TOKEN }}
+
+         - name: Deploy
+           run: gregale --non-interactive --json deploy --name my-api
+   ```
+
+Every push to `main` now deploys `my-api`. To deploy without a stored secret,
+use GitHub OIDC as described above.
+
+New to Gregale? Create an account at [gregale.dev](https://gregale.dev) and see
+[plans and limits](https://gregale.dev/pricing).
 
 ## Inputs
 

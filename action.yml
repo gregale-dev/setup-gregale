@@ -1,5 +1,5 @@
 name: "Setup Gregale CLI"
-description: "Install and configure the Gregale CLI in GitHub Actions workflows for deploys, edge-rule traces, and rollbacks."
+description: "Install the Gregale CLI to deploy APIs, jobs, and MCP servers to scale-to-zero microVMs, verify releases, and roll back"
 author: "Gregale"
 branding:
   icon: "upload-cloud"
