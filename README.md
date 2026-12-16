@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://gregale.dev"><img src="https://raw.githubusercontent.com/gregale-dev/setup-gregale/main/assets/gregale-logo.png" alt="Gregale" width="96" height="96"></a>
+</p>
+
 # `setup-gregale` GitHub Action
 
 Install the `gregale` CLI on a GitHub Actions runner so a workflow can deploy
