@@ -1,9 +1,10 @@
 name: "Setup Gregale CLI"
 description: "Install the Gregale CLI to deploy APIs, jobs, and MCP servers to scale-to-zero microVMs, verify releases, and roll back"
 author: "Gregale"
+# Gregale is named after a Mediterranean wind.
 branding:
-  icon: "upload-cloud"
-  color: "blue"
+  icon: "wind"
+  color: "green"
 
 inputs:
   version:
